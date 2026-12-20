@@ -1,0 +1,51 @@
+<!-- {
+ "order": 4,
+ "title": "Top 5 tools for setting up SEO on a new website",
+ "description": "Set up SEO in the right order with five tools: Search Console, Yoast SEO or Rank Math, the Rich Results Test and IndexNow. Includes a setup checklist.",
+ "answer": "Verify your site in Google Search Console and submit a sitemap. On WordPress, use either Yoast SEO or Rank Math to manage titles, descriptions, sitemaps and structured data, but never both. Check your structured data with the Rich Results Test, then use IndexNow to tell Bing and other search engines when pages change.",
+ "published": "2026-12-20", "updated": "2026-12-20",
+ "related": ["seo-checking-tools", "best-seo-tools", "accessibility-and-seo"]
+} -->
+<p>Setting up SEO means making your pages easy to find, read and understand for search engines. These five tools do the setup work. For finding problems on a site that's already live, see our <a href="/blog/seo-checking-tools">SEO checking tools</a>.</p>
+
+<h2>1. Google Search Console: get found</h2>
+<p>Do this first. <a href="https://search.google.com/search-console/about">Verify your site</a>, then submit your sitemap under Sitemaps. After that, Google can tell you about indexing problems.</p>
+<p>While you're there, look at <strong>Settings &gt; Search generative AI</strong>. Google says a site must be included there to appear in AI Overviews and AI Mode. <a href="https://support.google.com/webmasters/answer/16908024">Inclusion is the default</a>, so you only need to confirm it.</p>
+
+<h2>2. Yoast SEO: guided setup for WordPress</h2>
+<p><a href="https://wordpress.org/plugins/wordpress-seo/">Yoast SEO</a> adds titles, descriptions, canonical addresses, XML sitemaps and structured data to WordPress. Its readability and keyphrase checks suit people who want guidance while they write.</p>
+<p><strong>Watch out for:</strong> the redirect manager is part of the paid version. You'll need redirects when you change a page's address.</p>
+
+<h2>3. Rank Math: more features in the free version</h2>
+<p><a href="https://wordpress.org/plugins/seo-by-rank-math/">Rank Math</a> covers the same basics. Its free version also lists a redirection manager, a 404 monitor and five focus keywords per post by default.</p>
+<p><strong>Watch out for:</strong> more features means more settings. Turn on only what you need.</p>
+
+<h3>Yoast SEO or Rank Math?</h3>
+<p>Choose Yoast if you want simple guidance while writing. Choose Rank Math if you want redirects without paying. Don't run both, because they'd add duplicate tags to every page.</p>
+
+<h2>4. Rich Results Test: check your structured data</h2>
+<p>Structured data is code that labels your content, for example as an article or a product. Google's <a href="https://search.google.com/test/rich-results">Rich Results Test</a> shows whether a page can get enhanced results. The <a href="https://validator.schema.org/">Schema Markup Validator</a> checks any other type.</p>
+<p><strong>Watch out for:</strong> old advice about FAQ markup. Google <a href="https://developers.google.com/search/updates">stopped showing FAQ rich results</a> in May 2026. Questions and answers can still help your readers, but the markup no longer earns that extra space.</p>
+
+<h2>5. IndexNow: tell search engines about changes</h2>
+<p><a href="https://www.indexnow.org/documentation">IndexNow</a> lets your site announce new and updated pages. You host a small key file, then send the addresses that changed. Bing and several other search engines use it.</p>
+<p><strong>Watch out for:</strong> Google isn't one of them. For Google, rely on your sitemap and Search Console.</p>
+
+<h2>SEO setup checklist</h2>
+<ol>
+<li>Use one domain, with HTTPS, and redirect every other version to it.</li>
+<li>Give each page its own title and a description that says what the reader gets.</li>
+<li>Add a canonical address to each page.</li>
+<li>Publish a sitemap and link to it from <code>robots.txt</code>.</li>
+<li>Check that <code>robots.txt</code> and <code>noindex</code> tags don't block pages you want found.</li>
+<li>Link your pages to each other with descriptive text.</li>
+<li>Describe images with alt text, and set the page language. These also help <a href="/blog/accessibility-and-seo">accessibility</a>.</li>
+<li>Verify the site in Search Console and Bing Webmaster Tools.</li>
+</ol>
+
+<h2>Do you need special setup for AI search?</h2>
+<p>Not for Google. Its <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">guide to generative AI features</a> says ordinary SEO still applies, and that Google Search ignores <code>llms.txt</code> files. It also says structured data isn't required for AI features.</p>
+<p>ChatGPT is different in one way. Sites that block <code>OAI-SearchBot</code> in <code>robots.txt</code> <a href="https://developers.openai.com/api/docs/bots">won't be shown in ChatGPT search answers</a>, so check that yours doesn't.</p>
+
+<h2>How we chose these</h2>
+<p>We picked one tool for each setup job, plus a choice of WordPress plugin. Feature details come from each tool's own pages, checked on 20 December 2026. We set up this site's own sitemap, structured data and IndexNow key, but we don't run WordPress, so the plugin notes aren't from long-term use. There are no affiliate links.</p>

@@ -1,0 +1,6 @@
+# Everyone is welcome, including search engines and AI assistants.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://accessibility-checker-xi.vercel.app/sitemap.xml

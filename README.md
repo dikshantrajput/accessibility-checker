@@ -132,6 +132,18 @@ Pasted HTML is limited to about 4.5 MB.
 
 The skill, the web page and the sample prompt contain this project's online address. Replace `accessibility-checker-xi.vercel.app` in `public/` and `sample/` with yours, and set `HOSTED_URL` for the local MCP server.
 
+## Blog and SEO
+
+Posts are HTML files in `posts/`, each starting with its title, description, short answer and dates. After changing one, set its `updated` date and run:
+
+```sh
+npm run build-blog
+```
+
+This rebuilds the blog pages, `sitemap.xml`, the RSS feed and `llms.txt` in `public/`. Don't edit those by hand. After deploying, `npm run indexnow` tells Bing and other IndexNow search engines about the pages.
+
+For your own copy, change the site address in `build-blog.js`, `public/index.html` and `public/robots.txt`, and use your own IndexNow key file.
+
 ## Configuration
 
 | Variable | Purpose |
@@ -152,7 +164,8 @@ The skill, the web page and the sample prompt contain this project's online addr
 | `api/` | Hosted versions of the scan and MCP endpoints |
 | `guard.js` | Blocks private and internal addresses when hosted |
 | `us-scan.js` | Runs a scan through GitHub Actions |
-| `public/` | Web page, skill and sample page |
+| `posts/`, `build-blog.js` | Blog posts and the script that builds the blog, sitemap and feed |
+| `public/` | Web page, blog, skill and sample page |
 
 ## Contributing
 

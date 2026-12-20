@@ -3,8 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Accessibility Checker</title>
-<link rel="icon" href="data:,">
+<title>Free website accessibility checker (WCAG 2.2) | Accessibility Checker</title>
+<meta name="description" content="Scan any web page for accessibility issues on desktop and mobile. Get a score out of 100, see which elements fail WCAG 2.2, and fix them with Claude. Free, no account.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://accessibility-checker-xi.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Accessibility Checker">
+<meta property="og:title" content="Free website accessibility checker (WCAG 2.2)">
+<meta property="og:description" content="Scan any web page for accessibility issues on desktop and mobile. Get a score out of 100, see which elements fail WCAG 2.2, and fix them with Claude. Free, no account.">
+<meta property="og:url" content="https://accessibility-checker-xi.vercel.app/">
+<meta property="og:image" content="https://accessibility-checker-xi.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Accessibility Checker: scan a page, get a score, fix the issues">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-512.png">
+<link rel="alternate" type="application/rss+xml" title="Accessibility Checker blog" href="/blog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://accessibility-checker-xi.vercel.app/#org","name":"Accessibility Checker","url":"https://accessibility-checker-xi.vercel.app/","logo":"https://accessibility-checker-xi.vercel.app/icon-512.png","sameAs":["https://github.com/dikshantrajput/accessibility-checker"]},{"@type":"WebSite","@id":"https://accessibility-checker-xi.vercel.app/#site","name":"Accessibility Checker","url":"https://accessibility-checker-xi.vercel.app/","inLanguage":"en","publisher":{"@id":"https://accessibility-checker-xi.vercel.app/#org"}},{"@type":"WebApplication","@id":"https://accessibility-checker-xi.vercel.app/#app","name":"Accessibility Checker","url":"https://accessibility-checker-xi.vercel.app/","description":"Scan any web page for accessibility issues on desktop and mobile. Get a score out of 100, see which elements fail WCAG 2.2, and fix them with Claude. Free, no account.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/license/mit","publisher":{"@id":"https://accessibility-checker-xi.vercel.app/#org"}}]}</script>
 <style>
   :root { --ink:#16202e; --mute:#51607a; --line:#d8dee8; --bg:#f4f6fa; --card:#fff; --blue:#1d4ed8; --red:#b42318; --amber:#8a4b00; --green:#146c43; }
   * { box-sizing:border-box; }
@@ -77,6 +93,7 @@
   .filters{padding:14px;background:var(--soft);border-radius:var(--radius);align-items:center;margin-bottom:12px}.filters label{margin:0}.filters button{margin-left:auto}.severity{display:inline-block;margin-right:10px;padding:3px 8px;border-radius:4px;color:var(--ink);background:var(--soft);font:600 12px ui-monospace,monospace;text-transform:uppercase}.stats,.top{background:var(--card)}.stats{border:1px solid var(--line);border-radius:var(--radius)}.body,.el,.fix,.copy,.grow{min-width:0}.fix{overflow-x:auto}.body pre{max-width:100%}
   @media(max-width:1000px){section.entry{grid-template-columns:1fr}.scope{border-left:0;border-top:1px solid var(--line);padding-block:14px}.scope dl{display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap}.scope h3{margin-bottom:8px}.scope dd{margin:0 8px 0 0}}
   @media(max-width:760px){aside{position:static;width:auto;display:grid;grid-template-columns:1fr auto;padding:12px 16px 6px}.brand{padding:0;font-size:15px}.brand br{display:none}.brand b{max-width:90px}.brand svg{width:34px;height:34px}.repo{grid-row:1;grid-column:2;border:0;margin:0;font-size:13px}aside nav{display:flex;grid-column:1/-1;justify-content:space-between;padding:8px 0 0;border:0;gap:0}aside nav a{font-size:13px;padding:8px 4px}aside nav svg{display:none}.desk{margin:0}header{padding-top:28px}.filters button{margin-left:0}.scope dl{display:grid;grid-template-columns:auto 1fr}.scope dd{text-align:right}.emptyReport{padding:24px 16px}}
+  .siteFooter{max-width:1240px;margin:auto;padding:0 clamp(18px,4vw,48px) 40px}.siteFooter nav{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 24px;border:0;border-top:1px solid var(--line);padding:18px 0 0;margin:0;width:auto;min-height:0;font-weight:400}.siteFooter a{display:inline-block;padding:4px 0}
 </style>
 </head>
 <body>
@@ -139,7 +156,8 @@
       </details><p id="copied" role="status" class="mute" style="margin-bottom:0"></p>
     </div>
   </section>
-</main></div>
+</main>
+<footer class="siteFooter"><nav aria-label="Guides"><a href="/blog">Blog</a> <a href="/blog/how-to-check-website-accessibility">How to check accessibility</a> <a href="/blog/accessibility-and-seo">Accessibility and SEO</a></nav></footer></div>
 <script>
 document.querySelector('nav a[href="#history"]').addEventListener('click',()=>document.getElementById('history').open=true);
 document.querySelector('nav a[href="#agents"]').addEventListener('click',()=>document.querySelector('.guide').open=true);

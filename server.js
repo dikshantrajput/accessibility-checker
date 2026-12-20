@@ -5,12 +5,30 @@ const { scan } = require('./scan');
 const { usScan } = require('./us-scan');
 
 const PORT = process.env.PORT || 3000;
-const PAGE = path.join(__dirname, 'public', 'index.html');
+const PUBLIC = path.join(__dirname, 'public');
+const TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+};
 const MAX_BODY = 15 * 1024 * 1024;
 
 function send(res, status, body) {
   res.writeHead(status, { 'Content-Type': 'application/json' });
   res.end(JSON.stringify(body));
+}
+
+// The file in public/ for an address, or null. Folders use their index.html.
+function publicFile(url) {
+  let file;
+  try { file = path.join(PUBLIC, decodeURIComponent(url.split('?')[0])); } catch { return null; }
+  if (file !== PUBLIC && !file.startsWith(PUBLIC + path.sep)) return null;
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+  return fs.existsSync(file) ? file : null;
 }
 
 async function readJson(req) {
@@ -25,13 +43,10 @@ async function readJson(req) {
 }
 
 http.createServer(async (req, res) => {
-  if (req.method === 'GET' && req.url.split('?')[0] === '/') {
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    return res.end(fs.readFileSync(PAGE));
-  }
-  if (req.method === 'GET' && req.url === '/sample.html') {
-    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-    return res.end(fs.readFileSync(path.join(__dirname, 'public', 'sample.html')));
+  if (req.method === 'GET') {
+    const file = publicFile(req.url);
+    res.writeHead(file ? 200 : 404, { 'Content-Type': TYPES[path.extname(file || '404.html')] || 'application/octet-stream' });
+    return res.end(fs.readFileSync(file || path.join(PUBLIC, '404.html')));
   }
   if (req.method === 'POST' && req.url === '/api/scan') {
     // Requiring JSON stops other websites from triggering scans through your browser.

@@ -1,0 +1,53 @@
+<!-- {
+ "order": 2,
+ "title": "Does accessibility help SEO? We tested one page",
+ "description": "We fixed five accessibility issues on a sample page and measured it before and after. Lighthouse's SEO score rose from 82 to 91. Here's what that does and doesn't prove.",
+ "answer": "Partly. Some accessibility fixes, such as image alt text, are also SEO basics. In our test, fixing five accessibility issues raised a page's Lighthouse SEO score from 82 to 91. Only one of the five fixes caused that rise, though, and a better score isn't the same as a better ranking.",
+ "published": "2026-12-20", "updated": "2026-12-20",
+ "related": ["how-to-check-website-accessibility", "seo-checking-tools", "seo-setup-tools"]
+} -->
+<h2>What we tested</h2>
+<p>We used our <a href="/sample.html">sample shop page</a>, a small page with five accessibility issues built in. We measured it, fixed only the accessibility issues, and measured it again with the same tools on the same computer.</p>
+<div class="scroll"><table>
+<caption>Scores out of 100, from one run before and one after the fixes. Lighthouse 13.9.1, 20 December 2026.</caption>
+<thead><tr><th scope="col">Check</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+<tbody>
+<tr><th scope="row">Accessibility Checker (this site)</th><td>25</td><td>100</td></tr>
+<tr><th scope="row">Lighthouse accessibility</th><td>76</td><td>100</td></tr>
+<tr><th scope="row">Lighthouse SEO</th><td>82</td><td>91</td></tr>
+</tbody></table></div>
+
+<h2>Which fixes changed the SEO score?</h2>
+<div class="scroll"><table>
+<caption>The five fixes and whether Lighthouse's SEO section checks for them</caption>
+<thead><tr><th scope="col">Fix</th><th scope="col">Who it helps</th><th scope="col">Changed the SEO score?</th></tr></thead>
+<tbody>
+<tr><th scope="row">Added alt text to two images</th><td>Screen reader users</td><td>Yes</td></tr>
+<tr><th scope="row">Darkened pale grey prices</th><td>People with low vision</td><td>No</td></tr>
+<tr><th scope="row">Set the page language</th><td>Screen reader users</td><td>No</td></tr>
+<tr><th scope="row">Named an icon-only cart link</th><td>Screen reader and voice control users</td><td>No</td></tr>
+<tr><th scope="row">Put headings in order</th><td>Screen reader users</td><td>No</td></tr>
+</tbody></table></div>
+<p>The page stopped at 91 because it has no meta description. That's an SEO problem but not an accessibility one, so we left it alone.</p>
+
+<h2>What this doesn't prove</h2>
+<p>This is one small page and one scoring tool. Lighthouse doesn't measure rankings, and we didn't track any. The fair conclusion is that the two jobs overlap, not that accessibility is a shortcut to the top of Google.</p>
+<p>The scores also differ because the tools count differently. Our checker takes points off for each failed rule, and Lighthouse uses its own weights. Compare a page with itself over time, not one tool with another.</p>
+
+<h2>Where accessibility and SEO overlap</h2>
+<ul>
+<li><strong>Alt text</strong> describes an image to people who can't see it, and to search engines.</li>
+<li><strong>Link text</strong> such as "See shipping costs" tells everyone more than "Click here".</li>
+<li><strong>Page titles</strong> are the first thing a screen reader announces, and often the headline in search results.</li>
+<li><strong>Clear headings</strong> help people find their place. Google says semantic HTML <a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">isn't required, but is generally a good idea</a>, partly because it helps screen readers.</li>
+</ul>
+
+<h2>Where they don't</h2>
+<p>Colour contrast, keyboard access and visible focus can decide whether someone can use your site at all. They may do little for an SEO score. Fix them because people need them.</p>
+
+<h2>Try it yourself</h2>
+<ol>
+<li><a href="/">Scan one of your pages</a> and note the score.</li>
+<li>Run Lighthouse on the same page from Chrome's developer tools.</li>
+<li>Fix the worst accessibility issue, then run both again.</li>
+</ol>

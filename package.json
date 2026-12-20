@@ -15,6 +15,8 @@
     "mcp": "node mcp.js",
     "scan": "node scan.js",
     "scan:us": "node us-scan.js",
+    "build-blog": "node build-blog.js",
+    "indexnow": "node indexnow.js",
     "test": "node --test"
   },
   "dependencies": {

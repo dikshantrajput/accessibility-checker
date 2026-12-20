@@ -1,0 +1,50 @@
+<!-- {
+ "order": 3,
+ "title": "Top 5 SEO checking tools, and what each one misses",
+ "description": "Five tools that find SEO problems on your site: Search Console, Lighthouse, Screaming Frog, Ahrefs Free and Bing Webmaster Tools, with limits and blind spots.",
+ "answer": "Start with Google Search Console, because it shows what Google itself sees. Add Lighthouse for quick checks on one page, then Screaming Frog or Ahrefs Free to check the whole site. Bing Webmaster Tools covers Bing and shows how often Microsoft's AI answers cite you. All five have a free version.",
+ "published": "2026-12-20", "updated": "2026-12-20",
+ "related": ["seo-setup-tools", "accessibility-and-seo", "best-seo-tools"]
+} -->
+<p>An SEO checker finds problems. It doesn't fix them, and no single checker sees everything. This list covers five tools that each answer a different question, so you can stop after the first two if your site is small.</p>
+<div class="scroll"><table>
+<caption>The five tools at a glance. Limits checked on 20 December 2026.</caption>
+<thead><tr><th scope="col">Tool</th><th scope="col">Best for</th><th scope="col">Free limit</th><th scope="col">Main blind spot</th></tr></thead>
+<tbody>
+<tr><th scope="row">Google Search Console</th><td>What Google indexed and why</td><td>Free</td><td>Only sites you can verify</td></tr>
+<tr><th scope="row">Lighthouse</th><td>A quick check of one page</td><td>Free</td><td>One page, basic checks only</td></tr>
+<tr><th scope="row">Screaming Frog</th><td>Crawling a whole site from your computer</td><td>500 URLs per crawl</td><td>Knows nothing about your rankings</td></tr>
+<tr><th scope="row">Ahrefs Free</th><td>Scheduled site audits and backlinks</td><td>5,000 crawl credits a month per verified project</td><td>No competitor research</td></tr>
+<tr><th scope="row">Bing Webmaster Tools</th><td>Bing results and AI citations</td><td>Free</td><td>Covers Microsoft's services, not Google</td></tr>
+</tbody></table></div>
+
+<h2>1. Google Search Console</h2>
+<p><a href="https://search.google.com/search-console/about">Search Console</a> is the only tool here that reports what Google did with your pages. Open the Pages report to see which addresses are indexed and why others aren't. Use URL Inspection when a single page is missing.</p>
+<p><strong>What it misses:</strong> it reports after the fact. A new site can wait days for useful data, so it won't catch a mistake before you publish.</p>
+
+<h2>2. Lighthouse</h2>
+<p><a href="https://developer.chrome.com/docs/lighthouse/overview">Lighthouse</a> is built into Chrome's developer tools, and it also powers the lab results in <a href="https://pagespeed.web.dev/">PageSpeed Insights</a>. Its SEO section checks things like the page title, meta description, crawlable links, image alt text and whether the page is blocked from search.</p>
+<p><strong>What it misses:</strong> most of SEO. The score says a page has the basics, not that it will rank. When we <a href="/blog/accessibility-and-seo">tested a deliberately broken page</a>, it still scored 82 out of 100 for SEO, even with no meta description and no image alt text.</p>
+
+<h2>3. Screaming Frog SEO Spider</h2>
+<p><a href="https://www.screamingfrog.co.uk/seo-spider/">Screaming Frog</a> is a desktop app that crawls your site like a search engine would. It's the fastest way to find broken links, redirect chains, duplicate titles and missing descriptions across many pages.</p>
+<p><strong>What it misses:</strong> traffic and rankings. The free version stops at 500 URLs per crawl, and features such as JavaScript rendering need a licence, listed at £199 a year. That matters if your content only appears after JavaScript runs.</p>
+
+<h2>4. Ahrefs Free</h2>
+<p><a href="https://ahrefs.com/webmaster-tools">Ahrefs Free</a> used to be called Ahrefs Webmaster Tools. Once you verify a site, you get its Site Audit crawler and a view of your backlinks. There's no limit on the number of verified sites.</p>
+<p><strong>What it misses:</strong> other people's sites. Studying competitors needs a paid plan.</p>
+
+<h2>5. Bing Webmaster Tools</h2>
+<p><a href="https://www.bing.com/webmasters/about">Bing Webmaster Tools</a> takes minutes to set up, because you can import sites you've already verified in Search Console. In 2026 it added an <a href="https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview">AI Performance report</a>, which shows how often Copilot and Bing's AI summaries cite your pages.</p>
+<p><strong>What it misses:</strong> Google. Treat it as a second opinion.</p>
+
+<h2>What order should you use them in?</h2>
+<ol>
+<li>Run Lighthouse on your home page and one typical inner page. Fix what it finds.</li>
+<li>Crawl the whole site with Screaming Frog or Ahrefs Free. Fix broken links and duplicate titles.</li>
+<li>Check the Pages report in Search Console a week or two later.</li>
+</ol>
+<p>If you haven't set up a sitemap, page titles or Search Console yet, start with the <a href="/blog/seo-setup-tools">SEO setup tools</a> instead.</p>
+
+<h2>How we chose these</h2>
+<p>We picked tools that cover different jobs and have a useful free version. We checked limits on each company's own pages, and we ran Lighthouse ourselves. We haven't run long-term tests of the paid plans. There are no affiliate links here, and no company paid to be listed.</p>
