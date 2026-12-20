@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free website accessibility checker (WCAG 2.2) | Accessibility Checker</title>
-<meta name="description" content="Scan any web page for accessibility issues on desktop and mobile. Get a score out of 100, see which elements fail WCAG 2.2, and fix them with Claude. Free, no account.">
+<title>Free Website Accessibility Checker (WCAG 2.2)</title>
+<meta name="description" content="Free, open source tool that scans a web page on desktop and mobile against WCAG 2.2. Get a score out of 100 and see what to fix. No account needed.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://accessibility-checker-xi.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Accessibility Checker">
 <meta property="og:title" content="Free website accessibility checker (WCAG 2.2)">
-<meta property="og:description" content="Scan any web page for accessibility issues on desktop and mobile. Get a score out of 100, see which elements fail WCAG 2.2, and fix them with Claude. Free, no account.">
+<meta property="og:description" content="Free, open source tool that scans a web page on desktop and mobile against WCAG 2.2. Get a score out of 100 and see what to fix. No account needed.">
 <meta property="og:url" content="https://accessibility-checker-xi.vercel.app/">
 <meta property="og:image" content="https://accessibility-checker-xi.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-512.png">
 <link rel="alternate" type="application/rss+xml" title="Accessibility Checker blog" href="/blog/feed.xml">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://accessibility-checker-xi.vercel.app/#org","name":"Accessibility Checker","url":"https://accessibility-checker-xi.vercel.app/","logo":"https://accessibility-checker-xi.vercel.app/icon-512.png","sameAs":["https://github.com/dikshantrajput/accessibility-checker"]},{"@type":"WebSite","@id":"https://accessibility-checker-xi.vercel.app/#site","name":"Accessibility Checker","url":"https://accessibility-checker-xi.vercel.app/","inLanguage":"en","publisher":{"@id":"https://accessibility-checker-xi.vercel.app/#org"}},{"@type":"WebApplication","@id":"https://accessibility-checker-xi.vercel.app/#app","name":"Accessibility Checker","url":"https://accessibility-checker-xi.vercel.app/","description":"Scan any web page for accessibility issues on desktop and mobile. Get a score out of 100, see which elements fail WCAG 2.2, and fix them with Claude. Free, no account.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/license/mit","publisher":{"@id":"https://accessibility-checker-xi.vercel.app/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://accessibility-checker-xi.vercel.app/#org","name":"Accessibility Checker","url":"https://accessibility-checker-xi.vercel.app/","logo":"https://accessibility-checker-xi.vercel.app/icon-512.png","sameAs":["https://github.com/dikshantrajput/accessibility-checker"]},{"@type":"WebSite","@id":"https://accessibility-checker-xi.vercel.app/#site","name":"Accessibility Checker","url":"https://accessibility-checker-xi.vercel.app/","inLanguage":"en","publisher":{"@id":"https://accessibility-checker-xi.vercel.app/#org"}},{"@type":"WebApplication","@id":"https://accessibility-checker-xi.vercel.app/#app","name":"Accessibility Checker","url":"https://accessibility-checker-xi.vercel.app/","description":"Free, open source tool that scans a web page on desktop and mobile against WCAG 2.2. Get a score out of 100 and see what to fix. No account needed.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/license/mit","publisher":{"@id":"https://accessibility-checker-xi.vercel.app/#org"}}]}</script>
 <style>
   :root { --ink:#16202e; --mute:#51607a; --line:#d8dee8; --bg:#f4f6fa; --card:#fff; --blue:#1d4ed8; --red:#b42318; --amber:#8a4b00; --green:#146c43; }
   * { box-sizing:border-box; }
@@ -93,11 +93,14 @@
   .filters{padding:14px;background:var(--soft);border-radius:var(--radius);align-items:center;margin-bottom:12px}.filters label{margin:0}.filters button{margin-left:auto}.severity{display:inline-block;margin-right:10px;padding:3px 8px;border-radius:4px;color:var(--ink);background:var(--soft);font:600 12px ui-monospace,monospace;text-transform:uppercase}.stats,.top{background:var(--card)}.stats{border:1px solid var(--line);border-radius:var(--radius)}.body,.el,.fix,.copy,.grow{min-width:0}.fix{overflow-x:auto}.body pre{max-width:100%}
   @media(max-width:1000px){section.entry{grid-template-columns:1fr}.scope{border-left:0;border-top:1px solid var(--line);padding-block:14px}.scope dl{display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap}.scope h3{margin-bottom:8px}.scope dd{margin:0 8px 0 0}}
   @media(max-width:760px){aside{position:static;width:auto;display:grid;grid-template-columns:1fr auto;padding:12px 16px 6px}.brand{padding:0;font-size:15px}.brand br{display:none}.brand b{max-width:90px}.brand svg{width:34px;height:34px}.repo{grid-row:1;grid-column:2;border:0;margin:0;font-size:13px}aside nav{display:flex;grid-column:1/-1;justify-content:space-between;padding:8px 0 0;border:0;gap:0}aside nav a{font-size:13px;padding:8px 4px}aside nav svg{display:none}.desk{margin:0}header{padding-top:28px}.filters button{margin-left:0}.scope dl{display:grid;grid-template-columns:auto 1fr}.scope dd{text-align:right}.emptyReport{padding:24px 16px}}
-  .siteFooter{max-width:1240px;margin:auto;padding:0 clamp(18px,4vw,48px) 40px}.siteFooter nav{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 24px;border:0;border-top:1px solid var(--line);padding:18px 0 0;margin:0;width:auto;min-height:0;font-weight:400}.siteFooter a{display:inline-block;padding:4px 0}
+  .siteFooter{max-width:1240px;margin:auto;padding:0 clamp(18px,4vw,48px) 40px}.siteFooter nav{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 24px;border:0;border-top:1px solid var(--line);padding:18px 0 0;margin:0;width:auto;max-width:none;min-height:0;font-weight:400}.siteFooter a{display:inline-block;padding:4px 0}
+  .skipLink{position:absolute;left:-999px}.skipLink:focus{left:12px;top:12px;z-index:9;padding:8px 14px;background:var(--card);color:var(--ink)}
+  .faq{margin-top:40px}.faq p{max-width:70ch}.faq h3{margin-top:22px}
 </style>
 </head>
 <body>
-<aside><div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 18V8h4v10z M10 18V3h4v15z M17 18v-7h4v7z"/></svg><b>Accessibility <br>Checker</b></div><nav aria-label="Workspace"><a href="#workspace"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8V4h4 M17 4h4v4 M21 16v4h-4 M7 20H3v-4 M4 12h16"/></svg>Scanner</a><a href="#report"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5z M8 11h8 M8 15h6"/></svg>Scan report</a><a href="#history"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11a9 9 0 1 1 2 7 M3 5v6h6 M12 7v5l3 2"/></svg>Earlier scans</a><a href="#agents"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m8 7-5 5 5 5 m8-10 5 5-5 5 m-3-14-3 18"/></svg>Claude setup</a></nav><a class="repo" href="https://github.com/dikshantrajput/accessibility-checker"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 7v10 M17 7v2a5 5 0 0 1-5 5H7 M7 3a2 2 0 1 0 .01 0 M7 18a2 2 0 1 0 .01 0 M17 3a2 2 0 1 0 .01 0"/></svg>GitHub repository ↗</a></aside><div class="desk" id="workspace"><header><h1>Accessibility scanner</h1><p class="mute">Find accessibility issues on any page and see exactly which elements to fix.</p></header><main>
+<a class="skipLink" href="#workspace">Skip to content</a>
+<aside><div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 18V8h4v10z M10 18V3h4v15z M17 18v-7h4v7z"/></svg><b>Accessibility <br>Checker</b></div><nav aria-label="Workspace"><a href="#workspace"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8V4h4 M17 4h4v4 M21 16v4h-4 M7 20H3v-4 M4 12h16"/></svg>Scanner</a><a href="#report"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5z M8 11h8 M8 15h6"/></svg>Scan report</a><a href="#history"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11a9 9 0 1 1 2 7 M3 5v6h6 M12 7v5l3 2"/></svg>Earlier scans</a><a href="#agents"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m8 7-5 5 5 5 m8-10 5 5-5 5 m-3-14-3 18"/></svg>Claude setup</a><a href="/blog"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16v16H4z M8 9h8 M8 13h8 M8 17h4"/></svg>Blog</a></nav><a class="repo" href="https://github.com/dikshantrajput/accessibility-checker"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 7v10 M17 7v2a5 5 0 0 1-5 5H7 M7 3a2 2 0 1 0 .01 0 M7 18a2 2 0 1 0 .01 0 M17 3a2 2 0 1 0 .01 0"/></svg>GitHub repository ↗</a></aside><div class="desk" id="workspace"><header><h1>Free website accessibility checker</h1><p class="mute">Accessibility Checker is a free, open source tool that scans a web page on desktop and mobile against WCAG 2.2 A and AA. It gives a score out of 100, and shows which elements fail and how to fix them.</p></header><main>
   <section class="card entry" aria-labelledby="target"><div class="entryMain"><h2 id="target">New scan</h2>
     <form id="urlForm">
       <label for="url">Page address</label>
@@ -124,7 +127,7 @@
         <thead><tr><th scope="col">Scanned</th><th scope="col">Page</th><th scope="col">Score</th><th scope="col">Failing elements</th><th scope="col">Actions</th></tr></thead>
         <tbody id="rows"></tbody>
       </table></div>
-      <p id="noRows" hidden>No earlier scans match.</p>
+      <p id="noRows" role="status"></p>
       <button id="clear" class="plain" type="button">Delete all</button>
     </div>
   </details>
@@ -156,8 +159,21 @@
       </details><p id="copied" role="status" class="mute" style="margin-bottom:0"></p>
     </div>
   </section>
+  <section class="faq" aria-labelledby="faq">
+    <h2 id="faq">Common questions</h2>
+    <h3>Is it free?</h3>
+    <p>Yes. There's no account, trial or paid plan. The <a href="https://github.com/dikshantrajput/accessibility-checker">code is open source</a>, so you can also run it on your own computer.</p>
+    <h3>What does it check?</h3>
+    <p>It runs 100 automated rules, based on axe-core, against one page at a time. They cover things like colour contrast, image descriptions, form labels, headings, link names and zoom. It can't judge whether the wording makes sense, so <a href="/blog/how-to-check-website-accessibility">do a few checks by hand</a> too.</p>
+    <h3>Does a score of 100 mean my site is legally compliant?</h3>
+    <p>No. It means the automated checks found nothing to fix. Compliance also depends on things that only a person can test.</p>
+    <h3>What happens to the page I scan?</h3>
+    <p>Its address or HTML is sent to our server, which opens the page, checks it and returns the report. We don't keep a copy. Earlier scans are saved only in your browser. The <a href="/privacy">privacy page</a> has the details.</p>
+    <h3>Can it scan pages behind a login?</h3>
+    <p>Not by address, because it can't sign in. You can paste the page's HTML instead, but linked styles and images with relative addresses won't load. Leave out anything private.</p>
+  </section>
 </main>
-<footer class="siteFooter"><nav aria-label="Guides"><a href="/blog">Blog</a> <a href="/blog/how-to-check-website-accessibility">How to check accessibility</a> <a href="/blog/accessibility-and-seo">Accessibility and SEO</a></nav></footer></div>
+<footer class="siteFooter"><nav aria-label="Guides and site information"><a href="/blog">Blog</a> <a href="/blog/how-to-check-website-accessibility">How to check accessibility</a> <a href="/blog/accessibility-and-seo">Accessibility and SEO</a> <a href="/blog/seo-checking-tools">SEO checking tools</a> <a href="/blog/seo-setup-tools">SEO setup tools</a> <a href="/blog/best-seo-tools">Top SEO tools</a> <a href="/about">About</a> <a href="/privacy">Privacy</a></nav></footer></div>
 <script>
 document.querySelector('nav a[href="#history"]').addEventListener('click',()=>document.getElementById('history').open=true);
 document.querySelector('nav a[href="#agents"]').addEventListener('click',()=>document.querySelector('.guide').open=true);
@@ -230,19 +246,21 @@ function failureView(failed) {
   if (!failed.length) return [];
   const levels = ['critical','serious','moderate','minor'];
   const select = (values) => el('select',{},...values.map(v=>el('option',{value:v},v)));
-  const severity=select(['All severities',...levels]), device=select(['Both views','Desktop','Mobile']), list=el('div');
+  const severity=select(['All severities',...levels]), device=select(['Both views','Desktop','Mobile']), list=el('div'), note=el('p');
+  note.setAttribute('role','status'); // already on the page when a filter changes, so it gets announced
   function update(){
     const matches=failed.filter(i=>!severity.selectedIndex || i.severity===severity.value)
       .map(i=>({...i,details:{...i.details,items:i.details.items.filter(x=>!device.selectedIndex || x[device.value==='Desktop'?'is_desktop':'is_mobile'])}}))
       .filter(i=>i.details.items.length).sort((a,b)=>(levels.indexOf(a.severity)>>>0)-(levels.indexOf(b.severity)>>>0));
-    list.replaceChildren(...(matches.length?matches.map(issueCard):[el('p',{},'No issues match these filters.')]));
+    list.replaceChildren(...matches.map(issueCard));
+    return matches.length?`Showing ${matches.length} of ${failed.length} issues.`:'No issues match these filters.';
   }
-  severity.onchange=device.onchange=update;update();
+  update();
   const expand=el('button',{type:'button',className:'plain'},'Expand all issues');
   expand.onclick=()=>{ const cards=[...list.querySelectorAll('details')]; const open=cards.some(c=>!c.open); cards.forEach(c=>c.open=open); };
   function sync(){const cards=[...list.querySelectorAll('details')];expand.hidden=!cards.length;expand.textContent=cards.length && cards.every(c=>c.open)?'Collapse all issues':'Expand all issues';}
-  list.addEventListener('toggle',sync,true); severity.onchange=device.onchange=()=>{update();sync()};
-  return [el('h2',{},'Failed checks'),el('p',{},levels.map(l=>[failed.filter(i=>i.severity===l).length,l].join(' ')).join(' · ')),el('a',{href:'#agents'},'Fix the issues with Claude'),el('div',{className:'filters'},el('label',{},'Severity',severity),el('label',{},'Device',device),expand),list];
+  list.addEventListener('toggle',sync,true); severity.onchange=device.onchange=()=>{note.textContent=update();sync()};
+  return [el('h2',{},'Failed checks'),el('p',{},levels.map(l=>[failed.filter(i=>i.severity===l).length,l].join(' ')).join(' · ')),el('a',{href:'#agents'},'Fix the issues with Claude'),el('div',{className:'filters'},el('label',{},'Severity',severity),el('label',{},'Device',device),expand),note,list];
 }
 function render(data) {
   const r = data.report, c = r.counts, failed = Object.values(r.urgent_issue);
@@ -304,9 +322,8 @@ async function saveScan(data) {
 function showHistory() {
   const find = $('filter').value.trim().toLowerCase();
   const list = saved.filter((d) => `${d.link} ${d.final_url || ''} ${d.page_title || ''}`.toLowerCase().includes(find));
-  $('noRows').textContent = saved.length ? 'No earlier scans match.' : 'Your completed scans will appear here.';
+  $('noRows').textContent = list.length ? '' : saved.length ? 'No earlier scans match.' : 'Your completed scans will appear here.';
   $('historyCount').textContent = `(${saved.length})`;
-  $('noRows').hidden = list.length > 0;
   $('rows').replaceChildren(...list.map((d) => {
     // Compare with the scan of the same address before this one. Pasted HTML has no address, so it uses the title.
     const same = (x) => x.link === d.link && (d.final_url || x.page_title === d.page_title);
@@ -360,12 +377,13 @@ async function run(payload) {
 // US scans through GitHub only work on your own computer; the hosted version already runs in the US.
 if (!['localhost', '127.0.0.1'].includes(location.hostname)) document.querySelector('.check').remove();
 async function copyText(pre,b) {
+    b.dataset.label ||= b.textContent;
     $('copied').textContent = '';
     try {
       await navigator.clipboard.writeText(pre.textContent);
       b.textContent = 'Copied';
       $('copied').textContent = 'Copied.';
-      setTimeout(() => { b.textContent = 'Copy'; }, 2000);
+      setTimeout(() => { b.textContent = b.dataset.label; }, 2000);
     } catch {
       getSelection().selectAllChildren(pre);
       $('copied').textContent = "Your browser blocked copying, so the text is selected. Copy it with your keyboard.";

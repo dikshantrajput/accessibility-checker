@@ -134,15 +134,17 @@ The skill, the web page and the sample prompt contain this project's online addr
 
 ## Blog and SEO
 
-Posts are HTML files in `posts/`, each starting with its title, description, short answer and dates. After changing one, set its `updated` date and run:
+Posts are HTML files in `posts/`, each starting with its title, description, short answer and dates. The About and Privacy pages are in `pages/`. After changing one, set its `updated` date and run:
 
 ```sh
 npm run build-blog
 ```
 
-This rebuilds the blog pages, `sitemap.xml`, the RSS feed and `llms.txt` in `public/`. Don't edit those by hand. After deploying, `npm run indexnow` tells Bing and other IndexNow search engines about the pages.
+For a new post or title, also run `npm run build-images` to make its share image.
 
-For your own copy, change the site address in `build-blog.js`, `public/index.html` and `public/robots.txt`, and use your own IndexNow key file.
+The first command rebuilds the blog pages, `sitemap.xml`, the RSS feed and `llms.txt` in `public/`. Don't edit those by hand. After deploying, `npm run indexnow` tells Bing and other IndexNow search engines about the pages.
+
+For your own copy, replace the About and Privacy pages and the author in `build-blog.js`. Also change the site address in `build-blog.js`, `public/index.html` and `public/robots.txt`, and use your own IndexNow key file.
 
 ## Configuration
 
@@ -164,7 +166,7 @@ For your own copy, change the site address in `build-blog.js`, `public/index.htm
 | `api/` | Hosted versions of the scan and MCP endpoints |
 | `guard.js` | Blocks private and internal addresses when hosted |
 | `us-scan.js` | Runs a scan through GitHub Actions |
-| `posts/`, `build-blog.js` | Blog posts and the script that builds the blog, sitemap and feed |
+| `posts/`, `pages/`, `build-blog.js` | Blog posts, other pages, and the script that builds them with the sitemap and feed |
 | `public/` | Web page, blog, skill and sample page |
 
 ## Contributing

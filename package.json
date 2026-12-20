@@ -16,6 +16,7 @@
     "scan": "node scan.js",
     "scan:us": "node us-scan.js",
     "build-blog": "node build-blog.js",
+    "build-images": "node build-images.js",
     "indexnow": "node indexnow.js",
     "test": "node --test"
   },
