@@ -93,30 +93,50 @@
   .filters{padding:14px;background:var(--soft);border-radius:var(--radius);align-items:center;margin-bottom:12px}.filters label{margin:0}.filters button{margin-left:auto}.severity{display:inline-block;margin-right:10px;padding:3px 8px;border-radius:4px;color:var(--ink);background:var(--soft);font:600 12px ui-monospace,monospace;text-transform:uppercase}.stats,.top{background:var(--card)}.stats{border:1px solid var(--line);border-radius:var(--radius)}.body,.el,.fix,.copy,.grow{min-width:0}.fix{overflow-x:auto}.body pre{max-width:100%}
   @media(max-width:1000px){section.entry{grid-template-columns:1fr}.scope{border-left:0;border-top:1px solid var(--line);padding-block:14px}.scope dl{display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap}.scope h3{margin-bottom:8px}.scope dd{margin:0 8px 0 0}}
   @media(max-width:760px){aside{position:static;width:auto;display:grid;grid-template-columns:1fr auto;padding:12px 16px 6px}.brand{padding:0;font-size:15px}.brand br{display:none}.brand b{max-width:90px}.brand svg{width:34px;height:34px}.repo{grid-row:1;grid-column:2;border:0;margin:0;font-size:13px}aside nav{display:flex;grid-column:1/-1;justify-content:space-between;padding:8px 0 0;border:0;gap:0}aside nav a{font-size:13px;padding:8px 4px}aside nav svg{display:none}.desk{margin:0}header{padding-top:28px}.filters button{margin-left:0}.scope dl{display:grid;grid-template-columns:auto 1fr}.scope dd{text-align:right}.emptyReport{padding:24px 16px}}
+
+  :root{--bg:#faf9f6;--card:#fff;--ink:#202420;--mute:#576059;--soft:#efefea;--blue:#245743;--edge:#717b71;--line:#d2d6cd;--accent-soft:#e1eddf;--panel:#183c30;--panel-text:#f1f6ec}
+  @media(prefers-color-scheme:dark){:root{--bg:#171c19;--card:#202722;--ink:#eef3ec;--mute:#bdc8be;--soft:#2d362f;--blue:#aedcbd;--on-accent:#142b1e;--edge:#92a094;--line:#435046;--accent-soft:#314b38}}
+  .mast{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:none;padding:16px max(5%,calc((100vw - 1160px)/2));border-bottom:1px solid var(--line);background:var(--card)}
+  .identity{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:720;letter-spacing:-.04em;font-size:18px;text-decoration:none}.symbol{background:var(--panel);color:white;padding:2px 7px;border-radius:5px;font:italic bold 24px Georgia}.symbol span{color:#bfdf9d}
+  .mast nav{display:flex;gap:22px;width:auto;min-height:0;margin:0;padding:0;border:0}.mast nav a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:34px}.mast a:hover{text-decoration:underline}.github{border:1px solid var(--line);border-radius:6px;padding:3px 10px}
+  main{max-width:1240px;padding:clamp(30px,5vw,72px) 24px 64px;padding-inline:clamp(18px,4vw,48px);padding-top:clamp(32px,5vw,68px)}
+  section.entry{background:transparent;border:0;border-radius:0;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(230px,.85fr);gap:clamp(28px,6vw,82px);overflow:visible;align-items:center}
+  .entryMain{padding:0}.entryMain h1{font:500 clamp(42px,5vw,66px)/1.04 Georgia,serif;letter-spacing:-.045em;text-wrap:balance}.lead{font-size:17px;max-width:530px;color:var(--mute);margin:16px 0 24px}
+  .modes{display:inline-flex;gap:3px;padding:4px;border-radius:8px;background:var(--soft);margin-bottom:18px}.modes button{font-size:14px;background:transparent;color:var(--mute);padding:6px 14px;border:1px solid transparent;border-radius:5px}.modes button[aria-pressed=true]{background:var(--card);color:var(--ink);border-color:var(--line)}.check{font-size:14px}.linkbtn{margin-top:12px}
+  .scope{border:0;border-radius:14px;padding:24px;color:var(--panel-text);background:var(--panel)}.scope h2{font:500 26px Georgia,serif;margin:18px 0 12px}.scope dl{display:grid;grid-template-columns:auto 1fr;gap:0}.scope dt,.scope dd{padding:8px 0;border-top:1px solid #557064;font-size:13px;margin:0;color:inherit}.scope dd{text-align:right}
+  .devices{position:relative;width:142px;height:80px;margin:8px auto 16px;color:#c1daa9}.screen,.phone{position:absolute;border:2px solid currentColor;border-radius:5px;background:var(--panel);padding:10px}.screen{width:116px;height:67px;left:0;top:0}.phone{width:34px;height:55px;right:0;bottom:0;padding:6px}.screen:after{content:'';position:absolute;bottom:-9px;left:40%;width:20%;height:6px;border-bottom:2px solid}.devices i,.devices b,.devices em{display:block;height:5px;background:currentColor;margin-bottom:5px;border-radius:1px}.devices b{width:60%;opacity:.7}.devices em{width:82%;opacity:.55}
+  #history{margin-top:36px!important}.top{border-radius:10px 10px 0 0}.stats{margin:0;border-radius:0 0 10px 10px;border-top:0}.severity.critical,.severity.serious{color:var(--red)}.severity.moderate{color:var(--amber)}#out .issue{margin:0;border-radius:0;border-bottom:0}#out .issue:last-of-type{border-bottom:1px solid var(--line)}.filters{margin-bottom:0}.body{padding-top:12px}
+  @media(max-width:720px){.mast{flex-wrap:wrap;padding:12px 18px}.mast nav{gap:12px;font-size:14px}section.entry{grid-template-columns:1fr;gap:24px}.scope{padding:14px 18px}.devices{display:none}.scope h2{font-size:20px;margin:0 0 6px}.scope dt,.scope dd{padding:5px 0}.entryMain h1{font-size:42px}.mast nav{flex-wrap:wrap}.stats .card{padding:12px}}
   .siteFooter{max-width:1240px;margin:auto;padding:0 clamp(18px,4vw,48px) 40px}.siteFooter nav{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px 24px;border:0;border-top:1px solid var(--line);padding:18px 0 0;margin:0;width:auto;max-width:none;min-height:0;font-weight:400}.siteFooter a{display:inline-block;padding:4px 0}
   .skipLink{position:absolute;left:-999px}.skipLink:focus{left:12px;top:12px;z-index:9;padding:8px 14px;background:var(--card);color:var(--ink)}
   .faq{margin-top:40px}.faq p{max-width:70ch}.faq h3{margin-top:22px}
+
+  :root{--bg:#f7f6fb;--card:#fff;--ink:#221e33;--mute:#5c576b;--blue:#5935b8;--on-accent:#fff;--soft:#f2eff8;--line:#dcd6e6;--edge:#82768e;--accent-soft:#ece6fb;--panel:#43258b}
+  @media(prefers-color-scheme:dark){:root{--bg:#18151f;--card:#231f2d;--ink:#f3eefb;--mute:#c3bacf;--blue:#c9b4ff;--on-accent:#211638;--soft:#302a3c;--line:#4e455c;--edge:#a397af;--accent-soft:#3b2e52}}
+  .symbol span{color:#dfd1ff}.mast .github{background:var(--ink);color:var(--card);border-color:var(--ink)}
+  section.entry{display:block;max-width:860px;margin:auto}.entryMain{text-align:center}.entryMain h1{font:750 clamp(36px,5vw,67px)/1.04 system-ui,sans-serif;letter-spacing:-.055em;max-width:850px;margin:auto}.entryMain h1 span{color:var(--blue)}.lead{max-width:620px;margin:18px auto 28px;line-height:1.55}
+  .scan-console{text-align:left;margin:auto;max-width:760px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,30px);box-shadow:0 5px 18px #24133c0c}.modes{background:none;border-radius:0;border-bottom:1px solid var(--line);display:flex;padding:0;gap:20px}.modes button,.modes button[aria-pressed=true]{border:0;background:transparent;border-bottom:3px solid transparent;border-radius:0;padding:4px 0 10px}.modes button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}.row input,.row button{min-height:48px}
+  .scope{padding:14px 0 0;background:transparent;color:var(--mute);max-width:760px;margin:auto}.scope dl{display:flex;justify-content:center;align-items:baseline;gap:5px;flex-wrap:wrap}.scope dt,.scope dd{border:none;padding:0;font-size:13px}.scope dd{color:var(--ink);margin-right:18px}.scope dd:last-child{margin-right:0}
+  @media(max-width:600px){.mast{gap:8px}.mast nav{gap:16px}.entryMain h1 span{display:block}.lead{font-size:15px}.scope dl{display:grid;grid-template-columns:auto auto;justify-content:space-between}.scope dd{margin:0}.scope{padding-inline:10px}.entryMain h1{font-size:40px}}
 </style>
 </head>
 <body>
 <a class="skipLink" href="#workspace">Skip to content</a>
-<aside><div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 18V8h4v10z M10 18V3h4v15z M17 18v-7h4v7z"/></svg><b>Accessibility <br>Checker</b></div><nav aria-label="Workspace"><a href="#workspace"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8V4h4 M17 4h4v4 M21 16v4h-4 M7 20H3v-4 M4 12h16"/></svg>Scanner</a><a href="#report"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5z M8 11h8 M8 15h6"/></svg>Scan report</a><a href="#history"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11a9 9 0 1 1 2 7 M3 5v6h6 M12 7v5l3 2"/></svg>Earlier scans</a><a href="#agents"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m8 7-5 5 5 5 m8-10 5 5-5 5 m-3-14-3 18"/></svg>Claude setup</a><a href="/blog"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16v16H4z M8 9h8 M8 13h8 M8 17h4"/></svg>Blog</a></nav><a class="repo" href="https://github.com/dikshantrajput/accessibility-checker"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 7v10 M17 7v2a5 5 0 0 1-5 5H7 M7 3a2 2 0 1 0 .01 0 M7 18a2 2 0 1 0 .01 0 M17 3a2 2 0 1 0 .01 0"/></svg>GitHub repository ↗</a></aside><div class="desk" id="workspace"><header><h1>Free website accessibility checker</h1><p class="mute">Accessibility Checker is a free, open source tool that scans a web page on desktop and mobile against WCAG 2.2 A and AA. It gives a score out of 100, and shows which elements fail and how to fix them.</p></header><main>
-  <section class="card entry" aria-labelledby="target"><div class="entryMain"><h2 id="target">New scan</h2>
+<header class="mast"><a class="identity" href="#workspace"><span class="symbol" aria-hidden="true">a<span>/</span></span>Accessibility Checker</a><nav aria-label="Workspace"><a href="#history">History</a><a href="#agents">Claude setup</a><a href="/blog">Blog</a><a class="github" href="https://github.com/dikshantrajput/accessibility-checker">GitHub ↗</a></nav></header>
+<main id="workspace">
+<section class="entry" aria-labelledby="target"><div class="entryMain"><h1 id="target">Free website <span>accessibility checker</span></h1><p class="lead">Check a page on desktop and mobile to see its accessibility score, the elements that failed, and how to fix them.</p>
+<div class="scan-console"><div class="modes" role="group" aria-label="Scan input"><button type="button" id="addressMode" aria-pressed="true">Page address</button><button type="button" id="sourceMode" aria-pressed="false">HTML source</button></div>
     <form id="urlForm">
       <label for="url">Page address</label>
       <div class="row"><input id="url" type="text" inputmode="url" placeholder="https://example.com" required><button>Run scan →</button></div>
       <label class="check"><input id="us" type="checkbox"> Scan from the US (slower, runs on GitHub)</label>
     </form>
-    <div class="options"><button id="samplePage" class="linkbtn">Try a sample page</button><details class="paste">
-      <summary>Or paste the page's HTML</summary>
-      <form id="htmlForm">
+    <form id="htmlForm" hidden>
         <p class="mute">Use this for pages behind a login or limited to another country. Relative images and styles won't load.</p>
         <label for="html">HTML</label><textarea id="html" required></textarea><button>Check HTML</button>
-      </form>
-    </details>
-    </div><span id="elapsed" aria-live="off" hidden></span><p id="status" role="status"></p><button id="retry" class="plain" hidden>Retry scan</button></div><div class="scope"><h3>Scan configuration</h3><dl><dt>Standard</dt><dd>WCAG 2.2 A + AA</dd><dt>Viewports</dt><dd>Desktop &amp; mobile</dd><dt>Pass mark</dt><dd>90 / 100</dd></dl></div>
+      </form><button id="samplePage" class="linkbtn">Try a sample page →</button><span id="elapsed" aria-live="off" hidden></span><p id="status" role="status"></p><button id="retry" class="plain" hidden>Retry scan</button></div></div><div class="scope" aria-label="Scan coverage" role="group"><dl><dt>Standard</dt><dd>WCAG 2.2 A + AA</dd><dt>Viewports</dt><dd>Desktop &amp; mobile</dd><dt>Pass mark</dt><dd>90 / 100</dd></dl></div>
   </section>
-  <section id="report" aria-label="Scan report"><div class="emptyReport"><div class="reportIcon"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5z M8 11h8 M8 15h6"/></svg></div><h2>No scan report yet</h2><p class="mute">Run a scan or try the sample page to see the score, issues and suggested fixes.</p></div><div id="out" hidden></div></section>
+  <section id="report" aria-label="Scan report"><div id="out" hidden></div></section>
   <details id="history" class="card issue" style="margin-top:14px">
     <summary>Earlier scans <span class="count" id="historyCount"></span></summary>
     <div class="body">
@@ -173,11 +193,19 @@
     <p>Not by address, because it can't sign in. You can paste the page's HTML instead, but linked styles and images with relative addresses won't load. Leave out anything private.</p>
   </section>
 </main>
-<footer class="siteFooter"><nav aria-label="Guides and site information"><a href="/blog">Blog</a> <a href="/blog/how-to-check-website-accessibility">How to check accessibility</a> <a href="/blog/accessibility-and-seo">Accessibility and SEO</a> <a href="/blog/seo-checking-tools">SEO checking tools</a> <a href="/blog/seo-setup-tools">SEO setup tools</a> <a href="/blog/best-seo-tools">Top SEO tools</a> <a href="/about">About</a> <a href="/privacy">Privacy</a></nav></footer></div>
+<footer class="siteFooter"><nav aria-label="Guides and site information"><a href="/blog">Blog</a> <a href="/blog/how-to-check-website-accessibility">How to check accessibility</a> <a href="/blog/accessibility-and-seo">Accessibility and SEO</a> <a href="/blog/seo-checking-tools">SEO checking tools</a> <a href="/blog/seo-setup-tools">SEO setup tools</a> <a href="/blog/best-seo-tools">Top SEO tools</a> <a href="/about">About</a> <a href="/privacy">Privacy</a></nav></footer>
 <script>
 document.querySelector('nav a[href="#history"]').addEventListener('click',()=>document.getElementById('history').open=true);
 document.querySelector('nav a[href="#agents"]').addEventListener('click',()=>document.querySelector('.guide').open=true);
 const $ = (id) => document.getElementById(id);
+function selectMode(html) {
+  $('htmlForm').hidden = !html;
+  $('urlForm').hidden = html;
+  $('sourceMode').setAttribute('aria-pressed', String(html));
+  $('addressMode').setAttribute('aria-pressed', String(!html));
+}
+$('sourceMode').onclick = () => selectMode(true);
+$('addressMode').onclick = () => selectMode(false);
 // Builds elements with text only, so content from scanned pages is never treated as HTML.
 function el(tag, props = {}, ...kids) {
   const n = Object.assign(document.createElement(tag), props);
@@ -211,7 +239,7 @@ function issueCard(issue) {
   const items = issue.details.items;
   const body = el('div', { className: 'body' });
   const card = el('details', { className: 'card issue' },
-    el('summary', {}, issue.severity ? el('span',{className:'severity'},issue.severity) : null, el('span',{},issue.title), ' ', el('span', { className: 'count' }, `(${items.length} element${items.length === 1 ? '' : 's'})`)), body);
+    el('summary', {}, issue.severity ? el('span',{className:'severity '+issue.severity},issue.severity) : null, el('span',{},issue.title), ' ', el('span', { className: 'count' }, `(${items.length} element${items.length === 1 ? '' : 's'})`)), body);
   card.addEventListener('toggle', () => {
     if (!card.open || body.childNodes.length) return;
     body.append(el('p', { style: 'margin-top:14px' },
@@ -243,7 +271,7 @@ const simple = (title, list) => el('details', { className: 'card issue' },
   el('summary', {}, `${title} (${list.length})`), el('ul', { className: 'simple' }, ...list.map((r) => el('li', {}, r.title))));
 
 function failureView(failed) {
-  if (!failed.length) return [];
+  if (!failed.length) return [el('h2',{},'Failed checks'), el('p',{},'No failed checks in this scan.')];
   const levels = ['critical','serious','moderate','minor'];
   const select = (values) => el('select',{},...values.map(v=>el('option',{value:v},v)));
   const severity=select(['All severities',...levels]), device=select(['Both views','Desktop','Mobile']), list=el('div'), note=el('p');
@@ -270,7 +298,7 @@ function render(data) {
     const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })), download: 'accessibility-report.json' });
     a.click(); URL.revokeObjectURL(a.href);
   };
-  const heading = el('h2', { tabIndex: -1 }, 'Results');
+  const heading = el('h2', { tabIndex: -1 }, 'Scan report');
   $('out').replaceChildren(heading,
     ...data.warnings.map((w) => el('p', { className: 'card warn' }, el('strong', {}, 'Warning: '), w)),
     el('div', { className: 'card top' },
