@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "regions": ["iad1"],
+  "functions": {
+    "api/scan.js": { "maxDuration": 300, "includeFiles": "node_modules/@sparticuz/chromium/bin/**" },
+    "api/mcp.js": { "maxDuration": 300, "includeFiles": "node_modules/@sparticuz/chromium/bin/**" }
+  }
+}

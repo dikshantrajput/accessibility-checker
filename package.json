@@ -1,0 +1,30 @@
+{
+  "name": "accessibility-checker",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Scan a web page for accessibility issues, get a score, and let an AI coding agent fix the code.",
+  "keywords": ["accessibility", "a11y", "wcag", "axe-core", "mcp", "claude", "puppeteer"],
+  "license": "MIT",
+  "author": "Dikshant Rajput",
+  "homepage": "https://accessibility-checker-xi.vercel.app",
+  "repository": { "type": "git", "url": "git+https://github.com/dikshantrajput/accessibility-checker.git" },
+  "bugs": "https://github.com/dikshantrajput/accessibility-checker/issues",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "mcp": "node mcp.js",
+    "scan": "node scan.js",
+    "scan:us": "node us-scan.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@sparticuz/chromium": "^158.0.1",
+    "axe-core": "^4.14.1",
+    "puppeteer-core": "^26.3.0",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

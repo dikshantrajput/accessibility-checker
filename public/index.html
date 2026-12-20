@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility Checker</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --ink:#16202e; --mute:#51607a; --line:#d8dee8; --bg:#f4f6fa; --card:#fff; --blue:#1d4ed8; --red:#b42318; --amber:#8a4b00; --green:#146c43; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  body { margin:0; font:16px/1.5 system-ui,sans-serif; color:var(--ink); background:var(--bg); }
+  header, main { max-width:980px; margin:auto; padding:24px 20px; }
+  header { padding-bottom:0; }
+  h1 { margin:0; font-size:28px; } h2 { font-size:20px; margin:32px 0 12px; } h3 { font-size:16px; margin:18px 0 6px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px; }
+  label { font-weight:600; display:block; margin-bottom:6px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; }
+  input, textarea { width:100%; font:inherit; padding:10px 12px; border:1px solid #76839a; border-radius:8px; background:#fff; color:inherit; }
+  .row input { flex:1 1 260px; width:auto; }
+  textarea { height:130px; font:13px/1.4 ui-monospace,monospace; margin-bottom:10px; }
+  button { font:inherit; font-weight:600; padding:10px 18px; border-radius:8px; border:1px solid var(--blue); background:var(--blue); color:#fff; cursor:pointer; }
+  button.plain { background:#fff; color:var(--blue); }
+  button:disabled { opacity:.6; cursor:wait; }
+  :focus-visible { outline:3px solid #f59e0b; outline-offset:2px; }
+  .check { font-weight:400; margin:10px 0 0; } .check input { width:auto; margin-right:6px; }
+  .paste { margin-top:14px; } summary { cursor:pointer; }
+  #status { margin:14px 0 0; min-height:24px; } #status.error { color:var(--red); font-weight:600; }
+  .warn { border-left:5px solid #d97706; margin-bottom:14px; }
+  .top { display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+  .score { font-size:52px; font-weight:700; line-height:1; } .score small { font-size:18px; color:var(--mute); }
+  .bad { color:var(--red); } .good { color:var(--green); }
+  .grow { flex:1 1 280px; overflow-wrap:anywhere; } .mute { color:var(--mute); } p { margin:4px 0 8px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-top:14px; }
+  .stats b { display:block; font-size:26px; }
+  .issue { margin-bottom:10px; padding:0; } .issue > summary { padding:14px 18px; font-weight:600; }
+  .body { padding:0 18px 18px; border-top:1px solid var(--line); overflow-wrap:anywhere; }
+  .tag { display:inline-block; font-size:13px; font-weight:600; padding:1px 9px; border-radius:99px; border:1px solid currentColor; margin:0 6px 4px 0; }
+  .count { color:var(--mute); font-weight:400; }
+  pre { background:#111a28; color:#e8eefb; padding:12px; border-radius:8px; white-space:pre-wrap; overflow-wrap:anywhere; font:13px/1.5 ui-monospace,monospace; margin:6px 0; }
+  code { background:#e9edf5; padding:1px 4px; border-radius:4px; font-size:14px; }
+  .el { border:1px solid var(--line); border-radius:8px; padding:12px; margin:8px 0; }
+  .sample { display:inline-block; padding:5px 10px; border:1px solid var(--line); border-radius:6px; margin:4px 8px 0 0; font-size:14px; }
+  .fix table { border-collapse:collapse; } .fix td, .fix th { border:1px solid var(--line); padding:4px 8px; }
+  .scroll { overflow-x:auto; margin:12px 0; }
+  #history table { border-collapse:collapse; width:100%; font-size:15px; } #history th, #history td { text-align:left; padding:8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  #history td:nth-child(2) { min-width:200px; overflow-wrap:anywhere; } #history td button { padding:4px 10px; margin:0 6px 4px 0; }
+  a { color:var(--blue); }
+  .steps { padding-left:22px; margin:0; } .steps > li { margin-bottom:18px; } .steps > li::marker { font-weight:700; }
+  .copy { display:flex; gap:10px; align-items:flex-start; margin:6px 0; } .copy pre { flex:1; min-width:0; margin:0; } .copy button { padding:8px 14px; }
+  .simple { columns:2 340px; padding-left:20px; margin:10px 0; } .simple li { break-inside:avoid; margin-bottom:6px; }
+
+  :root { color-scheme:light; --bg:#f6f7f4; --ink:#19251f; --mute:#506157; --line:#cdd5cd; --blue:#304bc4; --on-accent:white; --soft:#ebeee9; --edge:#79877d; --radius:12px; --space:clamp(18px,3vw,34px); --title:clamp(38px,5vw,66px); }
+  @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#151917;--card:#202622;--ink:#edf2ed;--mute:#b6c3b9;--line:#424d45;--soft:#2c352f;--edge:#87968b;--blue:#afbcff;--on-accent:#151e45;--red:#ffa99c;--green:#8de0ab;--amber:#f8c478}}
+  header,main,nav{max-width:1040px;margin:auto;padding-inline:var(--space)}
+  nav{display:flex;align-items:center;justify-content:space-between;min-height:68px;border-bottom:1px solid var(--line);font-weight:650}
+  nav b{display:flex;align-items:center;gap:10px} nav b::before{content:'✓';display:grid;place-items:center;background:var(--blue);color:var(--on-accent);width:30px;height:30px;border-radius:8px}
+  header{padding-top:clamp(32px,6vw,78px)} h1{font-size:var(--title);letter-spacing:-.055em;line-height:1.08;max-width:800px} header p{margin:16px 0 0;max-width:640px;font-size:18px}
+  main{padding-bottom:70px}.card{border-radius:var(--radius)} section.card{padding:var(--space);border-top:3px solid var(--blue)}
+  input,textarea,select{background:var(--card);border-color:var(--edge);color:var(--ink)} input::placeholder{color:var(--mute)}
+  button{color:var(--on-accent)} button.plain{background:var(--card)} button:hover,a:hover{text-decoration:underline} :focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+  summary,a{min-height:24px} summary{padding-block:5px}code{background:var(--soft)}.score{font-size:clamp(52px,8vw,84px);letter-spacing:-.06em}.score small{letter-spacing:normal}
+  .options,.filters{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;margin-top:18px}.options .paste{margin:0}.paste[open]{flex-basis:100%}.linkbtn{background:none;border:0;color:var(--blue);padding:5px 0;text-decoration:underline}
+  #status:empty{margin:0;min-height:0}.filters select{font:inherit;border:1px solid var(--edge);padding:8px;border-radius:6px;margin-left:6px}
+  .stats{gap:0;border-block:1px solid var(--line)}.stats .card{border:0;background:none}.guide>summary{font-weight:650}.el pre{margin-block:10px}.issue summary{overflow-wrap:anywhere}
+  @media(max-width:600px){.row input,.row button{width:100%;flex-basis:100%}.stats{grid-template-columns:1fr 1fr}.copy{flex-wrap:wrap}.copy pre{flex-basis:100%}#history table,#history tbody,#history tr,#history td{display:block}#history thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}#history td{border:none;padding:2px 0}#history tr{border-top:1px solid var(--line);padding:12px 0}#history td:nth-child(3)::before{content:'Score: '}#history td:nth-child(4)::before{content:'Failing elements: '}.options{gap:8px 18px}}
+  #out h2{scroll-margin-top:20px} #elapsed{display:block;margin-top:16px;font-variant-numeric:tabular-nums;color:var(--mute)} .check{width:fit-content;min-height:24px}
+
+  :root{--rail:#182239;--rail-text:#e4eafb;--bg:#f5f7fa;--accent-soft:#edf1ff;--radius:10px;--rail-width:218px}
+  @media(prefers-color-scheme:dark){:root{--rail:#101625;--bg:#171c26;--card:#202735;--soft:#30394b;--ink:#eef2ff;--line:#404b60;--mute:#bfcbdf;--accent-soft:#293450}}
+  body{font-size:15px}aside{position:fixed;inset:0 auto 0 0;width:var(--rail-width);background:var(--rail);color:var(--rail-text);display:flex;flex-direction:column;padding:26px 16px;z-index:2}
+  .brand{display:flex;align-items:center;gap:12px;padding:0 10px 30px;font-size:18px;line-height:1.15;letter-spacing:-.035em}.brand svg{width:42px;height:42px;background:#435bda;color:white;padding:9px;border-radius:10px;fill:currentColor;stroke:none}
+  aside nav{display:grid;gap:5px;border:0;padding:18px 0;margin:0;border-top:1px solid #414c63;min-height:0}aside a{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:550}aside a:hover,aside a:focus-visible{background:#34405b}.repo{margin-top:auto;border-top:1px solid #414c63;font-size:14px}aside :focus-visible{outline-color:white}
+  .desk{margin-left:var(--rail-width)}header,main{max-width:1230px;padding-inline:clamp(18px,4vw,60px)}header{padding-top:48px}h1{font-size:clamp(32px,4vw,52px);letter-spacing:-.05em}header p{font-size:16px;margin-top:9px}
+  section.entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(185px,26%);border:1px solid var(--line);padding:0;overflow:hidden}.entryMain,.scope{padding:clamp(18px,2.3vw,32px)}.entryMain h2,.scope h3{margin:0 0 20px}.scope{background:var(--soft);border-left:1px solid var(--line)}.scope h3{font-size:15px}.scope dl{margin:0}.scope dt{color:var(--mute);font-size:13px}.scope dd{margin:0 0 11px;font-weight:620}.scope dd:last-child{margin-bottom:0}
+  #report{margin:24px 0}.emptyReport{background:var(--card);border:1px dashed var(--edge);border-radius:var(--radius);padding:32px;text-align:center}.reportIcon{margin:auto;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;color:var(--blue);background:var(--accent-soft)}.emptyReport h2{margin:12px 0 4px}.emptyReport p{margin:0}.emptyReport:has(+ #out:not([hidden])),body:has(#elapsed:not([hidden])) .emptyReport{display:none}
+  .filters{padding:14px;background:var(--soft);border-radius:var(--radius);align-items:center;margin-bottom:12px}.filters label{margin:0}.filters button{margin-left:auto}.severity{display:inline-block;margin-right:10px;padding:3px 8px;border-radius:4px;color:var(--ink);background:var(--soft);font:600 12px ui-monospace,monospace;text-transform:uppercase}.stats,.top{background:var(--card)}.stats{border:1px solid var(--line);border-radius:var(--radius)}.body,.el,.fix,.copy,.grow{min-width:0}.fix{overflow-x:auto}.body pre{max-width:100%}
+  @media(max-width:1000px){section.entry{grid-template-columns:1fr}.scope{border-left:0;border-top:1px solid var(--line);padding-block:14px}.scope dl{display:flex;gap:4px 10px;align-items:baseline;flex-wrap:wrap}.scope h3{margin-bottom:8px}.scope dd{margin:0 8px 0 0}}
+  @media(max-width:760px){aside{position:static;width:auto;display:grid;grid-template-columns:1fr auto;padding:12px 16px 6px}.brand{padding:0;font-size:15px}.brand br{display:none}.brand b{max-width:90px}.brand svg{width:34px;height:34px}.repo{grid-row:1;grid-column:2;border:0;margin:0;font-size:13px}aside nav{display:flex;grid-column:1/-1;justify-content:space-between;padding:8px 0 0;border:0;gap:0}aside nav a{font-size:13px;padding:8px 4px}aside nav svg{display:none}.desk{margin:0}header{padding-top:28px}.filters button{margin-left:0}.scope dl{display:grid;grid-template-columns:auto 1fr}.scope dd{text-align:right}.emptyReport{padding:24px 16px}}
+</style>
+</head>
+<body>
+<aside><div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 18V8h4v10z M10 18V3h4v15z M17 18v-7h4v7z"/></svg><b>Accessibility <br>Checker</b></div><nav aria-label="Workspace"><a href="#workspace"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8V4h4 M17 4h4v4 M21 16v4h-4 M7 20H3v-4 M4 12h16"/></svg>Scanner</a><a href="#report"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5z M8 11h8 M8 15h6"/></svg>Scan report</a><a href="#history"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11a9 9 0 1 1 2 7 M3 5v6h6 M12 7v5l3 2"/></svg>Earlier scans</a><a href="#agents"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="m8 7-5 5 5 5 m8-10 5 5-5 5 m-3-14-3 18"/></svg>Claude setup</a></nav><a class="repo" href="https://github.com/dikshantrajput/accessibility-checker"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 7v10 M17 7v2a5 5 0 0 1-5 5H7 M7 3a2 2 0 1 0 .01 0 M7 18a2 2 0 1 0 .01 0 M17 3a2 2 0 1 0 .01 0"/></svg>GitHub repository ↗</a></aside><div class="desk" id="workspace"><header><h1>Accessibility scanner</h1><p class="mute">Find accessibility issues on any page and see exactly which elements to fix.</p></header><main>
+  <section class="card entry" aria-labelledby="target"><div class="entryMain"><h2 id="target">New scan</h2>
+    <form id="urlForm">
+      <label for="url">Page address</label>
+      <div class="row"><input id="url" type="text" inputmode="url" placeholder="https://example.com" required><button>Run scan →</button></div>
+      <label class="check"><input id="us" type="checkbox"> Scan from the US (slower, runs on GitHub)</label>
+    </form>
+    <div class="options"><button id="samplePage" class="linkbtn">Try a sample page</button><details class="paste">
+      <summary>Or paste the page's HTML</summary>
+      <form id="htmlForm">
+        <p class="mute">Use this for pages behind a login or limited to another country. Relative images and styles won't load.</p>
+        <label for="html">HTML</label><textarea id="html" required></textarea><button>Check HTML</button>
+      </form>
+    </details>
+    </div><span id="elapsed" aria-live="off" hidden></span><p id="status" role="status"></p><button id="retry" class="plain" hidden>Retry scan</button></div><div class="scope"><h3>Scan configuration</h3><dl><dt>Standard</dt><dd>WCAG 2.2 A + AA</dd><dt>Viewports</dt><dd>Desktop &amp; mobile</dd><dt>Pass mark</dt><dd>90 / 100</dd></dl></div>
+  </section>
+  <section id="report" aria-label="Scan report"><div class="emptyReport"><div class="reportIcon"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 3h10l4 4v14H5z M8 11h8 M8 15h6"/></svg></div><h2>No scan report yet</h2><p class="mute">Run a scan or try the sample page to see the score, issues and suggested fixes.</p></div><div id="out" hidden></div></section>
+  <details id="history" class="card issue" style="margin-top:14px">
+    <summary>Earlier scans <span class="count" id="historyCount"></span></summary>
+    <div class="body">
+      <p class="mute" style="margin-top:14px">Saved only in this browser. The newest 50 scans are kept.</p>
+      <label for="filter">Find by address or title</label>
+      <input id="filter" type="search">
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">Scanned</th><th scope="col">Page</th><th scope="col">Score</th><th scope="col">Failing elements</th><th scope="col">Actions</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+      <p id="noRows" hidden>No earlier scans match.</p>
+      <button id="clear" class="plain" type="button">Delete all</button>
+    </div>
+  </details>
+
+  <section aria-labelledby="agents">
+    <h2 id="agents" tabindex="-1">Fix the issues with Claude</h2>
+    <div class="card">
+      <p>Claude can scan a page, fix the code, then scan again until it passes, and it tells you the score after every round. You need <a href="https://code.claude.com/docs">Claude Code</a>. There's no account or key for this checker.</p>
+      <details class="guide"><summary>Setup commands and usage</summary><h3>Set it up once</h3>
+      <ol class="steps">
+        <li>Run this in your terminal to install the skill. On Windows, use Git Bash.
+          <div class="copy"><pre>curl -fsSL --create-dirs -o ~/.claude/skills/fix-accessibility/SKILL.md https://accessibility-checker-xi.vercel.app/skill.md</pre><button class="plain" type="button" aria-label="Copy the skill install command">Copy</button></div></li>
+        <li>Run this to connect Claude to the checker.
+          <div class="copy"><pre>claude mcp add --scope user --transport http accessibility-web https://accessibility-checker-xi.vercel.app/api/mcp</pre><button class="plain" type="button" aria-label="Copy the connect command">Copy</button></div></li>
+        <li>Start a new Claude Code session and try the demo. It downloads a <a href="/sample.html">sample shop page</a> that scores 25 and improves it step by step.
+          <div class="copy"><pre>/fix-accessibility demo</pre><button class="plain" type="button" aria-label="Copy the demo command">Copy</button></div></li>
+      </ol>
+      <h3>Use it on your own page</h3>
+      <p>Open Claude Code in the project that contains the page's code, then give it an HTML file or a public address:</p>
+      <div class="copy"><pre>/fix-accessibility index.html</pre><button class="plain" type="button" aria-label="Copy the HTML file example">Copy</button></div>
+      <div class="copy"><pre>/fix-accessibility https://example.com</pre><button class="plain" type="button" aria-label="Copy the web address example">Copy</button></div>
+      <p class="mute">The checker can't open apps running on your computer (localhost) or pages behind a login. Use a public preview address for those. The page's address or HTML is sent to this site to be scanned. Review Claude's changes before you publish them.</p>
+      <details>
+        <summary>Use Cursor or another agent</summary>
+        <p style="margin-top:10px">Add this to the agent's MCP settings. In Cursor, that's the file <code>~/.cursor/mcp.json</code>. Other agents may use a different format, but the address is the same.</p>
+        <div class="copy"><pre>{ "mcpServers": { "accessibility-web": { "url": "https://accessibility-checker-xi.vercel.app/api/mcp" } } }</pre><button class="plain" type="button" aria-label="Copy the MCP settings">Copy</button></div>
+        <p>Then ask: "Use scan_page to check index.html, fix the worst issue, and scan again. Repeat until it passes, and tell me the score after each round."</p>
+      </details>
+      </details><p id="copied" role="status" class="mute" style="margin-bottom:0"></p>
+    </div>
+  </section>
+</main></div>
+<script>
+document.querySelector('nav a[href="#history"]').addEventListener('click',()=>document.getElementById('history').open=true);
+document.querySelector('nav a[href="#agents"]').addEventListener('click',()=>document.querySelector('.guide').open=true);
+const $ = (id) => document.getElementById(id);
+// Builds elements with text only, so content from scanned pages is never treated as HTML.
+function el(tag, props = {}, ...kids) {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids.filter((k) => k !== null && k !== undefined));
+  return n;
+}
+const sample = (text, fg, bg) => {
+  const s = el('span', { className: 'sample' }, text);
+  s.style.color = fg; s.style.background = bg;
+  return s;
+};
+
+function elementCard(item) {
+  const where = item.is_desktop && item.is_mobile ? 'Desktop and mobile' : item.is_desktop ? 'Desktop only' : 'Mobile only';
+  const box = el('div', { className: 'el' },
+    el('div', {}, el('strong', {}, 'Selector: '), el('code', {}, item.selector)),
+    el('pre', {}, item.snippet),
+    el('div', { className: 'mute' }, where));
+  const copy = el('button', {type:'button', className:'plain'}, 'Copy code');
+  copy.onclick = () => copyText(box.querySelector('pre'), copy); box.append(copy);
+  if (item.colors) {
+    const c = item.colors, f = item.colors_fixed;
+    box.append(el('p', {}, `Contrast is ${c.ratio}:1 and needs ${c.required}:1. Text ${c.fgColor} on ${c.bgColor}.`));
+    if (f.fixedFg.foreground) box.append(sample(`Change text to ${f.fixedFg.foreground}`, f.fixedFg.foreground, f.fixedFg.background));
+    if (f.fixedBg.background) box.append(sample(`Change background to ${f.fixedBg.background}`, f.fixedBg.foreground, f.fixedBg.background));
+  } else if (item.summary) box.append(el('p', { style: 'white-space:pre-line' }, item.summary));
+  return box;
+}
+
+function issueCard(issue) {
+  const items = issue.details.items;
+  const body = el('div', { className: 'body' });
+  const card = el('details', { className: 'card issue' },
+    el('summary', {}, issue.severity ? el('span',{className:'severity'},issue.severity) : null, el('span',{},issue.title), ' ', el('span', { className: 'count' }, `(${items.length} element${items.length === 1 ? '' : 's'})`)), body);
+  card.addEventListener('toggle', () => {
+    if (!card.open || body.childNodes.length) return;
+    body.append(el('p', { style: 'margin-top:14px' },
+      ...[issue.wcag_level, ...issue.wcag_criteria].filter((t, i, a) => a.indexOf(t) === i).map((t) => el('span', { className: 'tag' }, t))));
+    if (issue.disabilities_affected.length) body.append(el('p', {}, el('strong', {}, 'Affects: '), issue.disabilities_affected.join(', ')));
+    // why/fix come from rules.json, which is stripped to plain tags when it is built.
+    if (issue.why) body.append(el('h3', {}, 'What this means'), el('div', { innerHTML: issue.why }));
+    if (issue.fix) body.append(el('h3', {}, 'How to fix it'), el('div', { className: 'fix', innerHTML: issue.fix }));
+    if (issue.help_url) body.append(el('p', {}, el('a', { href: issue.help_url, target: '_blank', rel: 'noopener' }, 'Full guide to this rule (opens in a new tab)')));
+    body.append(el('h3', {}, 'Affected elements'));
+    const list = el('div');
+    const more = el('button', { className: 'plain', type: 'button' });
+    let shown = 0;
+    const next = () => {
+      list.append(...items.slice(shown, shown + 20).map(elementCard));
+      shown = Math.min(shown + 20, items.length);
+      more.hidden = shown >= items.length;
+      more.textContent = `Show more (${items.length - shown} left)`;
+    };
+    more.onclick = next; next();
+    body.append(list, more);
+  });
+  return card;
+}
+
+const section = (title, note, list) => list.length
+  ? [el('h2', {}, `${title} (${list.length})`), note ? el('p', { className: 'mute' }, note) : null, ...list.map(issueCard)].filter(Boolean) : [];
+const simple = (title, list) => el('details', { className: 'card issue' },
+  el('summary', {}, `${title} (${list.length})`), el('ul', { className: 'simple' }, ...list.map((r) => el('li', {}, r.title))));
+
+function failureView(failed) {
+  if (!failed.length) return [];
+  const levels = ['critical','serious','moderate','minor'];
+  const select = (values) => el('select',{},...values.map(v=>el('option',{value:v},v)));
+  const severity=select(['All severities',...levels]), device=select(['Both views','Desktop','Mobile']), list=el('div');
+  function update(){
+    const matches=failed.filter(i=>!severity.selectedIndex || i.severity===severity.value)
+      .map(i=>({...i,details:{...i.details,items:i.details.items.filter(x=>!device.selectedIndex || x[device.value==='Desktop'?'is_desktop':'is_mobile'])}}))
+      .filter(i=>i.details.items.length).sort((a,b)=>(levels.indexOf(a.severity)>>>0)-(levels.indexOf(b.severity)>>>0));
+    list.replaceChildren(...(matches.length?matches.map(issueCard):[el('p',{},'No issues match these filters.')]));
+  }
+  severity.onchange=device.onchange=update;update();
+  const expand=el('button',{type:'button',className:'plain'},'Expand all issues');
+  expand.onclick=()=>{ const cards=[...list.querySelectorAll('details')]; const open=cards.some(c=>!c.open); cards.forEach(c=>c.open=open); };
+  function sync(){const cards=[...list.querySelectorAll('details')];expand.hidden=!cards.length;expand.textContent=cards.length && cards.every(c=>c.open)?'Collapse all issues':'Expand all issues';}
+  list.addEventListener('toggle',sync,true); severity.onchange=device.onchange=()=>{update();sync()};
+  return [el('h2',{},'Failed checks'),el('p',{},levels.map(l=>[failed.filter(i=>i.severity===l).length,l].join(' ')).join(' · ')),el('a',{href:'#agents'},'Fix the issues with Claude'),el('div',{className:'filters'},el('label',{},'Severity',severity),el('label',{},'Device',device),expand),list];
+}
+function render(data) {
+  const r = data.report, c = r.counts, failed = Object.values(r.urgent_issue);
+  const stat = (n, label) => el('div', { className: 'card' }, el('b', {}, String(n)), label);
+  const download = el('button', { className: 'plain', type: 'button' }, 'Download JSON');
+  download.onclick = () => {
+    const a = el('a', { href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })), download: 'accessibility-report.json' });
+    a.click(); URL.revokeObjectURL(a.href);
+  };
+  const heading = el('h2', { tabIndex: -1 }, 'Results');
+  $('out').replaceChildren(heading,
+    ...data.warnings.map((w) => el('p', { className: 'card warn' }, el('strong', {}, 'Warning: '), w)),
+    el('div', { className: 'card top' },
+      el('div', { className: 'score ' + (r.compliant ? 'good' : 'bad') }, String(r.score), el('small', {}, ' / 100')),
+      el('div', { className: 'grow' },
+        el('strong', {}, r.compliant ? 'Passes the automated checks' : `Below the pass mark of ${r.pass_score}`),
+        el('div', {}, data.page_title || ''), el('div', { className: 'mute' }, data.final_url || data.link), el('div', { className: 'mute' }, `Scanned ${when(data.scanned_at)}`)),
+      download),
+    el('div', { className: 'stats' },
+      stat(c.urgent_elements, `failing elements (${r.urgent_issue_percent}%)`), stat(c.needs_review, 'rules to review by hand'),
+      stat(c.passed, `passed (${r.passed_audits_percent}%)`), stat(c.not_applicable, `not applicable (${r.not_applicable_percent}%)`)),
+    ...failureView(failed),
+    ...section('Needs review', "The checker couldn't decide these on its own. They don't affect the score.", Object.values(r.needs_review)),
+    el('h2', {}, 'Other checks'),
+    simple('Passed', Object.values(r.passed_audits)), simple('Not applicable', Object.values(r.not_applicable)),
+    el('p', { className: 'mute' }, 'Automated checks find only some accessibility problems, so a good score does not prove legal compliance.'));
+  $('out').hidden = false;
+  heading.focus(); heading.scrollIntoView({block:"start"});
+}
+
+// ---------- earlier scans, kept in this browser's IndexedDB ----------
+const KEEP = 50;
+let saved = []; // newest first
+const when = (iso) => new Date(iso).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+function store(mode, action) {
+  return new Promise((resolve, reject) => {
+    const open = indexedDB.open('accessibility-checker', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('scans', { keyPath: 'scanned_at' });
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const tx = open.result.transaction('scans', mode);
+      const req = action(tx.objectStore('scans'));
+      tx.oncomplete = () => { open.result.close(); resolve(req && req.result); };
+      tx.onerror = tx.onabort = () => { open.result.close(); reject(tx.error); };
+    };
+  });
+}
+async function loadHistory() {
+  saved = (await store('readonly', (s) => s.getAll())).reverse();
+  showHistory();
+}
+async function saveScan(data) {
+  await store('readwrite', (s) => {
+    s.put(data);
+    saved.slice(KEEP - 1).forEach((old) => s.delete(old.scanned_at));
+  });
+  await loadHistory();
+}
+function showHistory() {
+  const find = $('filter').value.trim().toLowerCase();
+  const list = saved.filter((d) => `${d.link} ${d.final_url || ''} ${d.page_title || ''}`.toLowerCase().includes(find));
+  $('noRows').textContent = saved.length ? 'No earlier scans match.' : 'Your completed scans will appear here.';
+  $('historyCount').textContent = `(${saved.length})`;
+  $('noRows').hidden = list.length > 0;
+  $('rows').replaceChildren(...list.map((d) => {
+    // Compare with the scan of the same address before this one. Pasted HTML has no address, so it uses the title.
+    const same = (x) => x.link === d.link && (d.final_url || x.page_title === d.page_title);
+    const before = saved.slice(saved.indexOf(d) + 1).find(same);
+    const diff = before ? d.report.score - before.report.score : null;
+    const change = diff === null ? '' : diff === 0 ? ' (no change)' : ` (${diff > 0 ? 'up' : 'down'} ${Math.abs(diff)})`;
+    const label = `${d.page_title || d.link}, ${when(d.scanned_at)}`;
+    const view = el('button', { className: 'plain', type: 'button', ariaLabel: `Open scan of ${label}` }, 'Open');
+    view.onclick = () => { $('status').className = ''; $('status').textContent = ''; render(d); };
+    const remove = el('button', { className: 'plain', type: 'button', ariaLabel: `Delete scan of ${label}` }, 'Delete');
+    remove.onclick = async () => {
+      await store('readwrite', (s) => s.delete(d.scanned_at));
+      await loadHistory();
+      $('status').textContent = 'Scan deleted.';
+      if (saved.length) $('filter').focus(); else $('url').focus();
+    };
+    return el('tr', {}, el('td', {}, when(d.scanned_at)),
+      el('td', {}, el('strong', {}, d.page_title || 'Untitled page'), el('div', { className: 'mute' }, d.link)),
+      el('td', {}, `${d.report.score}${change}`), el('td', {}, String(d.report.counts.urgent_elements)), el('td', {}, view, remove));
+  }));
+}
+$('filter').oninput = showHistory;
+$('clear').onclick = async () => {
+  if (!confirm(`Delete all ${saved.length} earlier scans from this browser?`)) return;
+  await store('readwrite', (s) => s.clear());
+  await loadHistory();
+  $('status').textContent = 'Earlier scans deleted.'; $('url').focus();
+};
+loadHistory().catch(() => {}); // private windows may block storage; scanning still works
+
+async function run(payload) {
+  const buttons = document.querySelectorAll('form button,#samplePage');
+  buttons.forEach((b) => (b.disabled = true));
+  $('retry').hidden=true;
+  const start=Date.now(), tick=()=>$('elapsed').textContent=Math.floor((Date.now()-start)/1000)+'s elapsed';
+  tick(); $('elapsed').hidden=false; const timer=setInterval(tick,1000);
+  $('out').hidden = true; $('status').className = '';
+  $('status').textContent = payload.us ? 'Scanning from the US. This can take a few minutes…' : 'Checking on desktop and mobile. This can take up to a minute or two…';
+  try {
+    if(payload.sample){const page=await fetch('/sample.html');if(!page.ok)throw new Error('Could not load the sample page.');payload={html:await page.text()};}
+    const res = await fetch('/api/scan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    const data = await res.json().catch(() => ({ error: res.status === 413 ? 'the HTML is too large.' : `the server returned an error (${res.status}).` }));
+    if (!res.ok) throw new Error(data.error);
+    $('status').textContent = 'Done.';
+    render(data);
+    await saveScan(data).catch(() => { $('status').textContent = "Done, but this browser couldn't save the scan to Earlier scans."; });
+  } catch (e) {
+    $('retry').hidden=false; $('retry').onclick=()=>run(payload); $('status').className = 'error'; $('status').textContent = `Scan failed: ${e.message}`; $('retry').focus();
+  } finally { clearInterval(timer); $('elapsed').hidden=true; buttons.forEach((b) => (b.disabled = false)); }
+}
+// US scans through GitHub only work on your own computer; the hosted version already runs in the US.
+if (!['localhost', '127.0.0.1'].includes(location.hostname)) document.querySelector('.check').remove();
+async function copyText(pre,b) {
+    $('copied').textContent = '';
+    try {
+      await navigator.clipboard.writeText(pre.textContent);
+      b.textContent = 'Copied';
+      $('copied').textContent = 'Copied.';
+      setTimeout(() => { b.textContent = 'Copy'; }, 2000);
+    } catch {
+      getSelection().selectAllChildren(pre);
+      $('copied').textContent = "Your browser blocked copying, so the text is selected. Copy it with your keyboard.";
+    }
+}
+for(const b of document.querySelectorAll('.copy button')) b.onclick=()=>copyText(b.previousElementSibling,b);
+$('samplePage').onclick=()=>run({sample:true});
+$('urlForm').onsubmit = (e) => { e.preventDefault(); run({ url: $('url').value, us: Boolean($('us')?.checked) }); };
+$('htmlForm').onsubmit = (e) => { e.preventDefault(); run({ html: $('html').value }); };
+</script>
+</body>
+</html>

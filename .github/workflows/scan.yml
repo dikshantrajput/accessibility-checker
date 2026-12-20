@@ -1,0 +1,24 @@
+# Runs one scan on a GitHub machine (normally in the US). Started by us-scan.js.
+name: scan
+run-name: scan ${{ inputs.id }}
+on:
+  workflow_dispatch:
+    inputs:
+      url: { description: Page address, required: true }
+      id: { description: Request id, required: false, default: manual }
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: node scan.js "$TARGET" report.json
+        env:
+          TARGET: ${{ inputs.url }}
+      - uses: actions/upload-artifact@v4
+        with: { name: report, path: report.json, retention-days: 7 }
