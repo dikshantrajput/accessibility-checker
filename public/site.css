@@ -1,0 +1,84 @@
+/* Shared navigation and project footer */
+.site-head, .site-foot {
+  --gutter: max(20px, calc((100vw - 1144px) / 2));
+  max-width: none;
+  margin: 0;
+  padding-inline: var(--gutter);
+  background: #221e33;
+  color: #fff;
+}
+.site-head {display:flex; align-items:center; justify-content:space-between; gap:20px; padding-block:16px}
+.site-head nav,.site-foot nav {width:auto; max-width:none; margin:0; padding:0; min-height:0; border:0}
+.site-head nav {display:flex; gap:4px; padding:4px; border-radius:32px; background:#383148}
+.site-head a,.site-foot a {color:inherit; text-decoration:none}
+.site-head nav a,.repo-link {padding:8px 15px; border-radius:24px; font:600 14px/1.45 system-ui}
+.site-head nav a:hover,.site-head nav a:focus-visible {background:#554a69}
+.repo-link {border:1px solid #8d809f}
+.wordmark {display:inline-flex; align-items:center; gap:10px; font:700 18px/1.1 system-ui; letter-spacing:-.045em}
+.brandmark {display:grid; place-content:center; width:38px; height:38px; border-radius:11px 11px 3px 11px; background:#dfd1ff; color:#43258b; font:italic 700 30px/1 Georgia}
+.site-head :focus-visible,.site-foot :focus-visible,.terminal :focus-visible {outline:3px solid #dfd1ff; outline-offset:3px}
+.site-foot {display:grid; grid-template-columns:1fr 1.5fr; gap:40px; padding-block:52px; border-top:5px solid #bca5f1; font:15px/1.5 system-ui}
+.site-foot p {color:#d3c9e1; margin:16px 0}
+.site-foot nav {display:grid; grid-template-columns:repeat(3,1fr); align-items:start; gap:24px}
+.site-foot nav div {display:grid; justify-items:start; gap:6px}
+.site-foot nav strong {margin-bottom:6px}
+.site-foot nav a {color:#ded6ea; font-weight:400}
+.site-foot a:hover,.repo-link:hover {text-decoration:underline}
+
+/* Scanner workspace */
+#history {border-radius:16px}
+#history>summary,.faq summary,.guide>summary {display:flex; align-items:center; gap:14px; list-style:none}
+#history>summary::-webkit-details-marker,.faq summary::-webkit-details-marker,.guide>summary::-webkit-details-marker {display:none}
+#history>summary {padding:20px 24px; font-size:20px}
+#history summary small {display:block; font-size:14px; font-weight:400; color:var(--mute)}
+.history-icon {width:44px; height:44px; display:grid; place-content:center; border-radius:50%; background:var(--accent-soft); color:var(--blue); font:30px Georgia}
+#history>summary::after,.faq summary::after,.guide>summary::after {content:'+'; margin-left:auto; font:23px/1 system-ui}
+#history[open]>summary::after,.faq details[open]>summary::after,.guide[open]>summary::after {content:'−'}
+section[aria-labelledby=agents] {grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); align-items:start; gap:clamp(24px,5vw,70px); border-radius:22px; padding:clamp(24px,4vw,52px); background:var(--accent-soft)}
+.agent-intro p {margin-top:15px; font-size:17px; color:var(--mute)}
+.terminal {min-width:0; overflow:hidden; background:#221e33; color:#f3eefb; border-radius:14px; box-shadow:0 12px 24px #21163820}
+.terminal-bar {display:flex; align-items:center; gap:28px; background:#383148; padding:12px 18px; color:#eee5fc; font:13px ui-monospace,monospace}
+.terminal-bar i {width:8px; height:8px; background:#c9b4ff; border-radius:50%; box-shadow:12px 0 #a890ce}
+.terminal-command {padding:26px 18px; font:clamp(13px,1.5vw,18px)/1.5 ui-monospace,monospace; overflow-wrap:anywhere}
+.terminal-command span {color:#c9b4ff}
+.terminal .guide {padding:0 18px 12px}
+.guide>summary {color:#dfd1ff; border-top:1px solid #61556f; padding:14px 0 4px}
+.terminal a,.terminal .mute {color:#dfd1ff}
+.terminal code {color:#221e33; background:#ece6fb}
+.terminal .copy {align-items:stretch}
+.terminal pre {background:#15121f}
+.reading,.faq {margin-block:clamp(42px,6vw,80px)}
+.reading-head {display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:22px}
+.reading h2 {font-size:clamp(26px,3vw,40px); letter-spacing:-.05em; margin:0}
+.reading-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px}
+.reading-grid a {border:1px solid var(--line); border-radius:16px; overflow:hidden; color:var(--ink); text-decoration:none; background:var(--card)}
+.reading-grid a:hover h3 {text-decoration:underline}
+.reading h3 {display:flex; justify-content:space-between; gap:10px; font-size:18px; line-height:1.3; margin:18px}
+.cover {height:145px; display:flex; align-items:center; justify-content:center; overflow:hidden}
+.keyboard {background-color:#ece6fb; background-image:radial-gradient(#b7a5d8 1px, transparent 1px); background-size:12px 12px; gap:7px}
+.keyboard i {padding:10px 18px; background:#faf8ff; border:2px solid #5935b8; border-bottom-width:7px; border-radius:9px; color:#43258b; font:600 25px monospace; transform:rotate(-8deg)}
+.type-study {background:#43258b}
+.type-study b {padding:0 7px; color:#dfd1ff; font:italic 60px Georgia; border-bottom:1px solid currentColor}
+.type-study b+b {color:white; font:600 54px system-ui}
+.bars {gap:8px; align-items:end; padding-bottom:25px; background:repeating-linear-gradient(0deg,#dfd1ff 0 17px,#cdbdeb 18px 19px)}
+.bars i {width:20px; height:30px; background:#5935b8; border-radius:4px 4px 0 0}
+.bars i:nth-child(2){height:54px}.bars i:nth-child(3){height:43px}.bars i:nth-child(4){height:74px}.bars i:nth-child(5){height:91px}
+.faq {padding-top:36px; border-top:1px solid var(--line)}
+.faq details {background:var(--card); border:1px solid var(--line); border-radius:12px; padding:0 18px; margin-bottom:8px}
+.faq summary {padding-block:16px; font-size:16px}
+.faq details p {margin-top:0; padding-bottom:8px}
+@media(max-width:760px) {
+  .site-head {display:grid; grid-template-columns:1fr auto; gap:14px 8px; padding:14px 16px}
+  .site-head nav {grid-column:1/-1;grid-row:2; justify-content:space-around}
+  .site-head nav a {padding:8px; font-size:13px}
+  .site-head .wordmark {font-size:16px}
+  .repo-link {padding:7px 10px}
+  section[aria-labelledby=agents],.site-foot {grid-template-columns:1fr}
+  .site-foot nav {gap:14px}
+  .reading-grid {grid-template-columns:1fr}
+  .reading-grid a {display:grid; grid-template-columns:90px 1fr; align-items:center}
+  .cover {height:100%; min-height:88px}
+  .keyboard i,.type-study b,.type-study b+b {font-size:25px}
+  .keyboard i {padding:4px}.keyboard i+i {display:none}
+  .bars {gap:3px;padding:12px}.bars i {max-height:52px}
+}

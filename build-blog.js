@@ -56,15 +56,29 @@ ${index ? `<meta name="robots" content="max-image-preview:large">
 <link rel="apple-touch-icon" href="/icon-512.png">
 <link rel="alternate" type="application/rss+xml" title="${NAME} blog" href="/blog/feed.xml">
 <link rel="stylesheet" href="/blog/blog.css">
+<link rel="stylesheet" href="/site.css">
 ${head}
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<header class="bar"><a class="name" href="/">${NAME}</a><nav aria-label="Main"><a href="/">Scan a page</a><a href="/blog">Blog</a><a href="${REPO}">GitHub</a></nav></header>
+<header class="site-head">
+  <a class="wordmark" href="/"><span class="brandmark" aria-hidden="true">a/</span>Accessibility Checker</a>
+  <nav aria-label="Main navigation">
+    <a href="/#workspace">Scanner</a><a href="/#history">History</a><a href="/#agents">Agent setup</a><a href="/blog">Guides</a>
+  </nav>
+  <a class="repo-link" href="https://github.com/dikshantrajput/accessibility-checker">GitHub ↗</a>
+</header>
 <main id="content">
 ${body}
 </main>
-<footer><p>${NAME} is a free, open source tool. <a href="/">Scan a page</a> · <a href="/blog">Blog</a> · <a href="${REPO}">Source code</a> · <a href="/blog/feed.xml">RSS</a> · <a href="/about">About</a> · <a href="/privacy">Privacy</a></p></footer>
+<footer class="site-foot">
+  <div class="foot-brand"><a class="wordmark" href="/"><span class="brandmark" aria-hidden="true">a/</span>Accessibility Checker</a><p>Open-source accessibility testing for the web.</p></div>
+  <nav aria-label="Footer">
+    <div><strong>Checker</strong><a href="/#workspace">Scan a page</a><a href="/#history">Scan history</a><a href="/#agents">Agent setup</a></div>
+    <div><strong>Resources</strong><a href="/blog">All guides</a><a href="/blog/feed.xml">RSS feed</a><a href="https://github.com/dikshantrajput/accessibility-checker">Source code ↗</a></div>
+    <div><strong>Project</strong><a href="/about">About</a><a href="/privacy">Privacy</a></div>
+  </nav>
+</footer>
 </body>
 </html>
 `;
